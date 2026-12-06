@@ -9,7 +9,8 @@
     "InternalMixin",
     "JeiStarterMixin",
     "VanillaPluginMixin",
-    "LoggedTimerMixin"
+    "LoggedTimerMixin",
+    "StartupProgressMixin"
   ],
   "injectors": {
     "defaultRequire": 1

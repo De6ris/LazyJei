@@ -1,10 +1,10 @@
 # LazyJei
 
-LazyJei 将 Minecraft 1.12.2 的 JEI 首次注册表扫描和索引构建延迟到玩家进世界后第一次打开支持 JEI 的界面。Forge 启动阶段仍会完成 JEI 的插件发现、配置和资源监听器注册。
+LazyJei 将 Minecraft 1.12.2 的 JEI 首次注册表扫描和索引构建延迟到玩家进世界后第一次打开支持 JEI 的界面。模组加载阶段仍会完成 JEI 的插件发现、配置和资源监听器注册。
 
 ## 安装
 
-在 Forge **1.12.2** 客户端的 `mods` 目录安装 LazyJei、MixinBooter **11.13 或更新版本**、JEI **4.16.1.1013**。服务端无需安装 LazyJei。同名 JEI 分支或其他版本可能有不同的内部启动流程。
+在 Minecraft **1.12.2** 的 Forge 或 Cleanroom 客户端安装 LazyJei 和 JEI **4.16.1.1013**。Forge 开发环境使用 MixinBooter **11.13**，Cleanroom **0.6.13-alpha** 使用内置的 MixinBooter **11.8**。服务端无需安装 LazyJei。同名 JEI 分支或其他版本可能有不同的内部启动流程。
 
 - [MixinBooter](https://github.com/CleanroomMC/MixinBooter)
 - [JEI 4.16.1.1013](https://www.curseforge.com/minecraft/mc-mods/jei/files/5846804)
@@ -20,7 +20,7 @@ LazyJei 将 Minecraft 1.12.2 的 JEI 首次注册表扫描和索引构建延迟�
 
 JEI 的容器界面由 LazyJei 自动识别。直接继承 `GuiScreen` 的界面若通过 `IGuiScreenHandler` 支持 JEI，集成方可在正常模组初始化期间调用 `com.github.debris.lazyjei.api.JeiScreens.register(MyScreen.class)`，让该界面也能触发首次加载。JEI 插件内部的界面处理器随插件注册一起建立，在此之前只有已知容器和提前登记的界面可用于触发。
 
-注册和索引阶段在后台执行，`onRuntimeAvailable` 和 GUI / 输入事件的发布在客户端线程执行。要求在 Forge 启动时就取得 JEI 运行时，或要求在渲染线程执行注册回调的第三方插件，需要单独适配。
+注册和索引阶段在后台执行，`onRuntimeAvailable` 和 GUI / 输入事件的发布在客户端线程执行。LazyJei 接管 JEI 自身的进度调用。要求在模组加载阶段取得 JEI 运行时，或在注册回调中直接调用平台进度、窗口或渲染 API 的第三方插件，需要单独适配。
 
 ## 构建
 
