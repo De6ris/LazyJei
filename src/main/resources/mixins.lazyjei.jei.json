@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.debris.lazyjei.mixins.jei",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "ProxyCommonClientMixin",
+    "ErrorUtilMixin",
+    "InternalMixin",
+    "JeiStarterMixin",
+    "VanillaPluginMixin",
+    "LoggedTimerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

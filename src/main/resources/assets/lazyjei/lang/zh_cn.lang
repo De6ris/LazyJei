@@ -1,0 +1,6 @@
+lazyjei.loading.registering=JEI：正在注册材料和插件
+lazyjei.loading.recipes=JEI：正在构建配方注册表
+lazyjei.loading.ingredients=JEI：正在构建材料列表
+lazyjei.loading.search=JEI：正在索引材料
+lazyjei.loading.finishing=JEI：正在启动界面
+lazyjei.loading.failed=JEI 初始化失败

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.debris.lazyjei.mixins.forge",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "ProgressManagerMixin",
+    "ProgressBarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

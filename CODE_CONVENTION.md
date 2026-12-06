@@ -1,0 +1,26 @@
+# LazyJei 代码约定
+
+## 入口与平台
+
+- 延续 DebrisClient1.12 的组织方式。根包存放模组常量、`Platform` 和 `ModReference`，`forge.ModImpl` 负责 Forge 生命周期和事件注册。
+- Minecraft 客户端状态、客户端任务调度及 Forge 模组查询统一通过 `Platform`。调用处使用 `ModReference.hasMod(ModReference.JEI)` 等统一入口检查模组是否存在。
+- Forge 界面事件、JEI 集成逻辑和 Mixin 按职责放入独立包。Forge 入口与尚未加载的可选模组类保持隔离。
+
+## Mixin 与方法
+
+- 禁用反射。私有成员优先使用 `@Accessor`、`@Invoker` 或 `@Shadow`，针对明确的调用点使用 Mixin 注入。
+- Minecraft 输入、渲染和 JEI 内部状态修改优先使用 Mixin 或公开事件。只有确认 Mixin 的加载时序不足以覆盖目标时才引入 ClassTransformer，并记录原因。
+- 用短方法描述独立职责，及早返回，避免在钩子中堆叠分支。注入点应明确对应目标版本，更新依赖时检查签名和时序。
+- 使用 Java 8 语法、四空格缩进、显式导入。语言字符串放在模组资源中。
+
+## 构建
+
+- 复用 DebrisClient1.12 的 Gradle、RetroFuturaGradle、映射与 MixinBooter 版本。优先验证当前 Gradle 缓存；本机绝对路径只用于本地验证。
+
+## JEI 集成
+
+- 通过 MixinBooter 的连接器在模组发现阶段启用 JEI Mixin，模组生命周期内仍使用 `ModReference.hasMod`。JEI 注入点以当前绑定的版本为准。
+- 生命周期与界面状态由客户端线程管理。后台任务仅维护扫描工作与线程间可见的进度，完成后通过客户端任务发布 JEI 运行时和事件处理器。
+- JEI 的线程断言只对负责初始化的后台线程放行。初始化用的过滤器在该线程内提前可读，完成后再注册到 Forge 事件总线。
+- Forge 原生进度条在后台任务中只供本模组读取，避免后台线程调用窗口消息处理；正常 Forge 加载路径维持原有行为。
+- 容器界面走通用触发逻辑。非容器界面通过 `JeiScreens` 预注册，避免把全局 GUI 侦测扩大到暂停菜单、聊天室或其他无关界面。
