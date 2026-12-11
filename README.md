@@ -6,11 +6,14 @@ LazyJei 将 Minecraft 1.12.2 的 JEI 首次注册表扫描和索引构建延迟�
 
 在 Minecraft **1.12.2** 的 Forge 或 Cleanroom 客户端安装 LazyJei 和 JEI。Forge 开发环境使用 MixinBooter **11.13**，Cleanroom **0.6.13-alpha** 使用内置的 MixinBooter **11.8**。服务端无需安装 LazyJei。
 
-发行包对 JEI 使用通配版本声明。Forge 客户端已验证以下两个版本：
+发行包对 JEI 使用通配版本声明。Forge 客户端已验证以下版本：
 
 - [MixinBooter](https://github.com/CleanroomMC/MixinBooter)
 - [JEI 4.16.1.1013](https://www.curseforge.com/minecraft/mc-mods/jei/files/5846804)
 - [JEI 4.24.0.1040](https://www.curseforge.com/minecraft/mc-mods/jei/files/9334752)
+- [JEI 4.24.0.1043](https://www.curseforge.com/minecraft/mc-mods/jei/files/9728557)
+
+JEI 4.24.0.1043 还通过了 Outlands 2026.12.11-2 最小客户端的主菜单启动验证。
 
 ## 游戏内表现
 
@@ -27,7 +30,7 @@ JEI 的容器界面由 LazyJei 自动识别。直接继承 `GuiScreen` 的界面
 
 ## 构建
 
-Gradle wrapper 使用 **9.6.1**，RetroFuturaGradle 使用 **2.0.2**，开发环境使用 Forge **14.23.5.2847** 和 JEI **4.24.0.1040**。用 JDK **25** 运行 Gradle。构建使用 Azul Java **8** 编译和运行游戏，并使用 Azul Java **21** 处理开发环境的 Minecraft 源码。工作区基于 [CleanroomMC ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv)。
+Gradle wrapper 使用 **9.6.1**，RetroFuturaGradle 使用 **2.0.2**，开发环境使用 Forge **14.23.5.2847** 和 JEI **4.24.0.1043**。用 JDK **25** 运行 Gradle。构建使用 Azul Java **8** 编译和运行游戏，并使用 Azul Java **21** 处理开发环境的 Minecraft 源码。工作区基于 [CleanroomMC ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv)。
 
 ```powershell
 .\gradlew.bat build

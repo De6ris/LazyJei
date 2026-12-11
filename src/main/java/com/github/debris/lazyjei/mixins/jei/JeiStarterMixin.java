@@ -26,8 +26,10 @@ abstract class JeiStarterMixin {
         DeferredJei.onPublish(() -> original.call(runtime));
     }
 
-    @WrapOperation(method = "start", at = @At(value = "INVOKE",
-            target = "Lmezz/jei/startup/JeiStarter;sendRuntime(Ljava/util/List;Lmezz/jei/api/IJeiRuntime;)V"))
+    @WrapOperation(method = "start", require = 1, allow = 1, at = {
+            @At(value = "INVOKE", target = "Lmezz/jei/startup/JeiStarter;sendRuntime(Ljava/util/List;Lmezz/jei/api/IJeiRuntime;)V"),
+            @At(value = "INVOKE", target = "Lmezz/jei/load/PluginLoader;sendRuntime(Ljava/util/List;Lmezz/jei/api/IJeiRuntime;)V")
+    })
     private void lazyjei$notifyPlugins(List<IModPlugin> plugins, IJeiRuntime runtime, Operation<Void> original) {
         DeferredJei.onPublish(() -> original.call(plugins, runtime));
     }

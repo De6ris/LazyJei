@@ -4,11 +4,13 @@ import com.github.debris.lazyjei.integration.jei.DeferredJei;
 import com.github.debris.lazyjei.integration.jei.LoadingProgress;
 import com.github.debris.lazyjei.integration.jei.LoadingProgress.Stage;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = "mezz.jei.startup.JeiStarter$LoggedTimer", remap = false)
+@Pseudo
+@Mixin(targets = {"mezz.jei.startup.JeiStarter$LoggedTimer", "mezz.jei.util.LoggedTimer"}, remap = false)
 abstract class LoggedTimerMixin {
     @Inject(method = "start", at = @At("HEAD"))
     private void lazyjei$reportStage(String message, CallbackInfo callback) {
