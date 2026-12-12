@@ -1,6 +1,19 @@
 # Changelog
 
-## [1.0.0] - 2023-09-15
+## [1.0.2] - 2026-12-12
+
+### Fixed
+- 修复 ModularUI 3.1.6 在 JEI 初始化前处理鼠标输入、悬停、焦点清理和提示框定位时的崩溃。
+
+### Changed
+- 将 JEI 声明为必需依赖，使用通配版本。
+
+## [1.0.1] - 2026-12-12
+
+### Fixed
+- 兼容 JEI **4.24.0.1043**。
+
+## [1.0.0] - 2026-12-06
 
 ### Added
-- This is a default template changelog that follows the [KeepAChangelog Convention](https://keepachangelog.com/en/1.1.0/)
+- 初次实现 JEI 异步延迟初始化及加载进度显示。

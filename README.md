@@ -6,7 +6,7 @@ LazyJei 将 Minecraft 1.12.2 的 JEI 首次注册表扫描和索引构建延迟�
 
 在 Minecraft **1.12.2** 的 Forge 或 Cleanroom 客户端安装 LazyJei 和 JEI。Forge 开发环境使用 MixinBooter **11.13**，Cleanroom **0.6.13-alpha** 使用内置的 MixinBooter **11.8**。服务端无需安装 LazyJei。
 
-发行包对 JEI 使用通配版本声明。Forge 客户端已验证以下版本：
+发行包要求安装 JEI，使用通配版本声明。Forge 客户端已验证以下版本：
 
 - [MixinBooter](https://github.com/CleanroomMC/MixinBooter)
 - [JEI 4.16.1.1013](https://www.curseforge.com/minecraft/mc-mods/jei/files/5846804)
@@ -28,6 +28,8 @@ JEI 的容器界面由 LazyJei 自动识别。直接继承 `GuiScreen` 的界面
 
 注册和索引阶段在后台执行，`onRuntimeAvailable` 和 GUI / 输入事件的发布在客户端线程执行。LazyJei 接管 JEI 自身的进度调用。要求在模组加载阶段取得 JEI 运行时，或在注册回调中直接调用平台进度、窗口或渲染 API 的第三方插件，需要单独适配。
 
+已安装 ModularUI 时，LazyJei 会在 ModularUI 收到 JEI 运行时前跳过拖拽、悬停、焦点清理和提示框定位中的 JEI 调用。此补丁针对 ModularUI 3.1.6 验证。
+
 ## 构建
 
 Gradle wrapper 使用 **9.6.1**，RetroFuturaGradle 使用 **2.0.2**，开发环境使用 Forge **14.23.5.2847** 和 JEI **4.24.0.1043**。用 JDK **25** 运行 Gradle。构建使用 Azul Java **8** 编译和运行游戏，并使用 Azul Java **21** 处理开发环境的 Minecraft 源码。工作区基于 [CleanroomMC ForgeDevEnv](https://github.com/CleanroomMC/ForgeDevEnv)。
@@ -37,4 +39,4 @@ Gradle wrapper 使用 **9.6.1**，RetroFuturaGradle 使用 **2.0.2**，开发环
 .\gradlew.bat runClient
 ```
 
-发行 JAR 位于 `build/libs/lazyjei-1.0.0.jar`。已有 Gradle 缓存时，可设置环境变量 `GRADLE_USER_HOME` 指向该缓存并传入 `--offline`。代码组织见 [CODE_CONVENTION.md](CODE_CONVENTION.md)。
+发行 JAR 位于 `build/libs/lazyjei-1.0.2.jar`。已有 Gradle 缓存时，可设置环境变量 `GRADLE_USER_HOME` 指向该缓存并传入 `--offline`。代码组织见 [CODE_CONVENTION.md](CODE_CONVENTION.md)。

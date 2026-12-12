@@ -7,8 +7,9 @@ import org.spongepowered.asm.mixin.connect.IMixinConnector;
 public final class MixinConnector implements IMixinConnector {
     @Override
     public void connect() {
-        if (ModReference.earlyHasMod(ModReference.JEI)) {
-            Mixins.addConfiguration("mixins.lazyjei.jei.json");
+        Mixins.addConfiguration("mixins.lazyjei.jei.json");
+        if (ModReference.earlyHasMod(ModReference.MODULAR_UI)) {
+            Mixins.addConfiguration("mixins.lazyjei.modularui.json");
         }
     }
 }

@@ -11,12 +11,10 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
         version = LazyJei.VERSION,
         clientSideOnly = true,
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:mixinbooter@[11.8,);after:jei")
+        dependencies = "required-after:mixinbooter@[11.8,);required-after:" + ModReference.JEI)
 public final class ModImpl {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        if (ModReference.hasMod(ModReference.JEI)) {
-            MinecraftForge.EVENT_BUS.register(ClientEvents.class);
-        }
+        MinecraftForge.EVENT_BUS.register(ClientEvents.class);
     }
 }
